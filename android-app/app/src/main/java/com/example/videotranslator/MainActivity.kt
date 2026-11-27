@@ -141,7 +141,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun status(msg: String) = runOnUiThread { statusText.text = msg }
-    private fun setProgress(v: Int) = runOnUiThread { progress.progress = v }
+    private fun updateProgress(v: Int) = runOnUiThread { progress.progress = v }
     private fun toast(msg: String) = runOnUiThread {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
     }
@@ -160,7 +160,7 @@ class MainActivity : AppCompatActivity() {
         var idx = 0
         while (t < totalSec) {
             val dur = Math.min(chunkSeconds, totalSec - t)
-            setProgress(10 + ((t / totalSec) * 70).toInt())
+            updateProgress(10 + ((t / totalSec) * 70).toInt())
             val text = transcribe(uri, language, (t * 1000).toInt(), (dur * 1000).toInt())
             if (text.isNotBlank()) {
                 found += splitIntoSegments(text, t, dur)
@@ -171,14 +171,14 @@ class MainActivity : AppCompatActivity() {
         if (found.isEmpty()) throw Exception("لم يتم التعرف على كلام؛ استخدم بيئة هادئة أو سماعة")
 
         status("جارٍ الترجمة إلى العربية...")
-        setProgress(85)
+        updateProgress(85)
         val translated = found.map { seg ->
             if (isArabic(seg.text)) seg else seg.copy(
                 text = translate(seg.text, language.split("-")[0], "ar")
             )
         }
         val srt = writeSrt(translated)
-        setProgress(100)
+        updateProgress(100)
         return Pair(translated, srt)
     }
 
