@@ -75,7 +75,11 @@ class MainActivity : AppCompatActivity() {
         val controller = MediaController(this)
         controller.setAnchorView(videoView)
         videoView.setMediaController(controller)
-        overlay.typeface = Typeface.createFromAsset(assets, "NotoNaskhArabic.ttf")
+        try {
+            overlay.typeface = Typeface.createFromAsset(assets, "NotoNaskhArabic.ttf")
+        } catch (e: Exception) {
+            overlay.typeface = Typeface.DEFAULT
+        }
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED
@@ -287,43 +291,5 @@ class MainActivity : AppCompatActivity() {
         })
         h.postDelayed({ done("") }, durationMs.toLong() + 6000)
         try { recognizer.startListening(intent) } catch (e: Exception) { done("") }
-    }
-
-    // رسم الترجمة داخل الصورة (أسفل الوسط) بخط عربي ومن اليمين لليسار
-    class SubtitleView(context: android.content.Context) : View(context) {
-        var typeface: Typeface? = null
-        var current: String = ""
-        private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = 26f * context.resources.displayMetrics.density
-            color = Color.WHITE
-        }
-
-        override fun onDraw(canvas: Canvas) {
-            super.onDraw(canvas)
-            if (current.isBlank()) return
-            paint.typeface = typeface
-            val width = (this.width - 48).coerceAtLeast(100)
-            val layout = StaticLayout.Builder.obtain(current, 0, current.length, paint, width)
-                .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                .setTextDirection(TextDirectionHeuristics.RTL)
-                .setLineSpacing(2f, 1f)
-                .build()
-            val x = (this.width - layout.width) / 2f
-            val y = this.height - layout.height - 24f * context.resources.displayMetrics.density
-            // حد أسود رفيع ثم نص أبيض
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 3f
-            paint.color = Color.BLACK
-            canvas.save()
-            canvas.translate(x, y)
-            layout.draw(canvas)
-            canvas.restore()
-            paint.style = Paint.Style.FILL
-            paint.color = Color.WHITE
-            canvas.save()
-            canvas.translate(x, y)
-            layout.draw(canvas)
-            canvas.restore()
-        }
     }
 }

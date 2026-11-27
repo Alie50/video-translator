@@ -27,7 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
-            <com.example.videotranslator.MainActivity.SubtitleView
+            <com.example.videotranslator.SubtitleView
                 android:id="@+id/subtitleOverlay"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
