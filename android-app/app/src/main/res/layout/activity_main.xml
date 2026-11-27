@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,25 +12,33 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="مترجم فيديو إلى العربية"
-            android:textSize="22sp"
-            android:textStyle="bold"
             android:gravity="center"
-            android:paddingBottom="16dp" />
+            android:paddingBottom="12dp"
+            android:text="مترجم فيديو إلى العربية"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-        <TextView
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="لغة الكلام في الفيديو:"
-            android:textSize="15sp" />
+            android:layout_height="220dp">
+
+            <VideoView
+                android:id="@+id/videoView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.example.videotranslator.MainActivity.SubtitleView
+                android:id="@+id/subtitleOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </FrameLayout>
 
         <Spinner
             android:id="@+id/langSpinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:entries="@array/source_langs"
-            android:paddingTop="6dp"
-            android:paddingBottom="12dp" />
+            android:paddingTop="10dp" />
 
         <Button
             android:id="@+id/pickButton"
@@ -42,39 +50,38 @@
             android:id="@+id/runButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/run"
-            android:layout_marginTop="8dp" />
+            android:text="@string/run" />
 
         <ProgressBar
             android:id="@+id/progress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="12dp"
             android:max="100" />
 
         <TextView
             android:id="@+id/statusText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="10dp"
             android:text="@string/status"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
         <Button
             android:id="@+id/shareButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/share"
-            android:layout_marginTop="12dp"
-            android:enabled="false" />
+            android:layout_marginTop="10dp"
+            android:enabled="false"
+            android:text="@string/share" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="ملاحظة: التعرف يعتمد على تشغيل صوت الفيديو عبر السماعة أثناء الاستماع، لذا استخدم سماعة أو بيئة هادئة. التوقيتات تقريبية."
-            android:textSize="13sp"
-            android:textColor="#FFB0BEC5" />
+            android:layout_marginTop="12dp"
+            android:text="ملاحظة: التعرف يستهلك صوت الفيديو عبر السماعة أثناء الاستماع؛ استخدم بيئة هادئة. التوقيتات تقريبية، والترجمة تظهر داخل الإطار أثناء التشغيل."
+            android:textColor="#FFB0BEC5"
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>
