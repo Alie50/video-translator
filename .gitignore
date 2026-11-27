@@ -8,3 +8,7 @@ __pycache__/
 !tests/sample.srt
 .venv/
 venv/
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties

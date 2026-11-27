@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مترجم فيديو</string>
+    <string name="pick_video">اختر فيديو</string>
+    <string name="run">ابدأ الترجمة</string>
+    <string name="share">مشاركة الناتج</string>
+    <string name="status">اختر فيديو ثم اضغط ابدأ</string>
+</resources>

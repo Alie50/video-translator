@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="source_langs">
+        <item>الإنجليزية (en-US)</item>
+        <item>العربية (ar-SA)</item>
+        <item>الفرنسية (fr-FR)</item>
+        <item>الإسبانية (es-ES)</item>
+        <item>الألمانية (de-DE)</item>
+    </string-array>
+</resources>
