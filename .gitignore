@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.wav
+*.mp4
+*.mp3
+*.png
+*.srt
+!tests/sample.srt
+.venv/
+venv/
