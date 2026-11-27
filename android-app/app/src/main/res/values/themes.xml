@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.VideoTranslator" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+    <style name="Theme.VideoTranslator" parent="Theme.AppCompat.DayNight.DarkActionBar">
         <item name="colorPrimary">#FF2962FF</item>
         <item name="colorPrimaryDark">#FF1A237E</item>
         <item name="colorAccent">#FF00B0FF</item>
