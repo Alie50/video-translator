@@ -1,6 +1,18 @@
-# subtitle.py — مترجم فيديو إلى العربية
+# مترجم فيديو إلى العربية
 
-تطبيق سطر أوامر يضيف **ترجمة عربية محروقة داخل الصورة** إلى فيديو mp4، وينتج أيضاً ملف `.srt` مستقلاً.
+يحتوي المستودع على طريقتين:
+
+1. **تطبيق أندرويد (APK)** في [`android-app/`](android-app/README.md) — بدون مفتاح API، يبنيه GitHub Actions.
+2. **أداة سطر الأوامر** `subtitle.py` أسفل هذا الملف (تستخدم Whisper + ترجمة + FFmpeg).
+
+## تطبيق أندرويد (APK)
+
+افتح **Actions** ← **Build Android APK** ← **Run workflow**، ثم حمّل الأرتفاع `video-translator-apk` من صفحة التشغيل وثبّت `app-debug.apk`.
+رابط مباشر: https://github.com/Alie50/video-translator/actions/workflows/build-apk.yml
+
+## أداة سطر الأوامر `subtitle.py`
+
+تضيف **ترجمة عربية محروقة داخل الصورة** إلى فيديو mp4، وتنتج أيضاً ملف `.srt` مستقلاً.
 
 ## المميزات
 
