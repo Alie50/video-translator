@@ -247,49 +247,64 @@ class MainActivity : AppCompatActivity() {
     private suspend fun transcribe(
         uri: Uri, language: String, startMs: Int, durationMs: Int
     ): String = suspendCancellableCoroutine { cont ->
-        val recognizer = SpeechRecognizer.createSpeechRecognizer(this@MainActivity)
-        val player = MediaPlayer()
-        var finished = false
         val h = Handler(Looper.getMainLooper())
+        var finished = false
+        var recognizer: SpeechRecognizer? = null
+        var player: MediaPlayer? = null
 
         fun done(value: String) {
             if (finished) return
             finished = true
-            try { player.stop() } catch (_: Exception) {}
-            try { player.release() } catch (_: Exception) {}
-            try { recognizer.stopListening() } catch (_: Exception) {}
-            try { recognizer.destroy() } catch (_: Exception) {}
+            try { player?.stop() } catch (_: Exception) {}
+            try { player?.release() } catch (_: Exception) {}
+            try { recognizer?.stopListening() } catch (_: Exception) {}
+            try { recognizer?.destroy() } catch (_: Exception) {}
             cont.resume(value) {}
         }
 
-        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
-            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        // SpeechRecognizer و MediaPlayer يجب إنشاؤهما على الخيط الرئيسي فقط
+        h.post {
+            try {
+                recognizer = SpeechRecognizer.createSpeechRecognizer(this@MainActivity)
+                player = MediaPlayer()
+
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+                    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+                }
+
+                recognizer?.setRecognitionListener(object : RecognitionListener {
+                    override fun onResults(results: Bundle?) {
+                        done(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                            ?.firstOrNull() ?: "")
+                    }
+                    override fun onError(error: Int) = done("")
+                    override fun onEndOfSpeech() { h.postDelayed({ done("") }, 1000) }
+                    override fun onReadyForSpeech(params: Bundle?) {
+                        try {
+                            val mp = player ?: return
+                            mp.setDataSource(this@MainActivity, uri)
+                            mp.setVolume(1f, 1f)
+                            mp.prepare()          // ترتيب صحيح: prepare قبل seekTo
+                            if (startMs > 0) mp.seekTo(startMs)
+                            mp.start()
+                            h.postDelayed({ done("") }, durationMs.toLong() + 1500)
+                        } catch (e: Exception) { done("") }
+                    }
+                    override fun onBeginningOfSpeech() {}
+                    override fun onRmsChanged(rmsdB: Float) {}
+                    override fun onBufferReceived(buffer: ByteArray?) {}
+                    override fun onPartialResults(partial: Bundle?) {}
+                    override fun onEvent(eventType: Int, params: Bundle?) {}
+                })
+
+                h.postDelayed({ done("") }, durationMs.toLong() + 6000)
+                recognizer?.startListening(intent)
+            } catch (e: Exception) {
+                done("")
+            }
         }
-        recognizer.setRecognitionListener(object : RecognitionListener {
-            override fun onResults(results: Bundle?) {
-                done(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: "")
-            }
-            override fun onError(error: Int) = done("")
-            override fun onEndOfSpeech() { h.postDelayed({ done("") }, 1000) }
-            override fun onReadyForSpeech(params: Bundle?) {
-                try {
-                    player.setDataSource(this@MainActivity, uri)
-                    player.setVolume(1f, 1f)
-                    player.seekTo(startMs)
-                    player.prepare()
-                    player.start()
-                    h.postDelayed({ done("") }, durationMs.toLong() + 1500)
-                } catch (e: Exception) { done("") }
-            }
-            override fun onBeginningOfSpeech() {}
-            override fun onRmsChanged(rmsdB: Float) {}
-            override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onPartialResults(partial: Bundle?) {}
-            override fun onEvent(eventType: Int, params: Bundle?) {}
-        })
-        h.postDelayed({ done("") }, durationMs.toLong() + 6000)
-        try { recognizer.startListening(intent) } catch (e: Exception) { done("") }
     }
+
 }
