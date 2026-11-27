@@ -362,9 +362,11 @@ def shape_for_libass(text: str) -> str:
 
 def burn(video: Path, srt: Path, out: Path, font: Path,
          font_size: int | None, margin_v: int | None, shape: bool) -> None:
-    _, height = video_size(probe(video))
-    font_size = font_size or max(18, height // 20)
-    margin_v = margin_v if margin_v is not None else max(12, height // 24)
+    width, height = video_size(probe(video))
+    # استخدم الضلع الأصغر حتى لا يكبر النص في الفيديوهات العمودية
+    base = min(width, height)
+    font_size = font_size or max(18, base // 18)
+    margin_v = margin_v if margin_v is not None else max(12, base // 24)
 
     work = Path(tempfile.mkdtemp(prefix="subtitle_burn_"))
     try:
